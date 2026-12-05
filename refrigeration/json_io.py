@@ -1,8 +1,10 @@
 # SPDX-FileCopyrightText: 2025-present Oak Ridge National Laboratory, managed by UT-Battelle
 #
 # SPDX-License-Identifier: BSD-3-Clause
-from .utils import get_building_name
 import json
+
+from .definitions import DEFAULT_DATABASE_PATH, materialize_load_objects
+from .utils import get_building_name
 
 # Case + Walk-in
 def export_cases_and_walkins_to_json(
@@ -10,14 +12,16 @@ def export_cases_and_walkins_to_json(
     walkin_objects,
     case_zone_name="MainSales",
     walkin_zone_name="ActiveStorage",
-    output_path="Cases_and_Walkins.json"
+    output_path="Cases_and_Walkins.json",
+    *,
+    db_path=DEFAULT_DATABASE_PATH,
 ):
     zones = [
         {"type": "OS:ThermalZone", "name": case_zone_name},
         {"type": "OS:ThermalZone", "name": walkin_zone_name}
     ]
 
-    objects = zones + case_objects + walkin_objects
+    objects = zones + materialize_load_objects(case_objects, walkin_objects, db_path)
 
     openstudio_json = {
         "Version": "0.2.1",

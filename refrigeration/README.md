@@ -13,7 +13,8 @@ refrigeration/
 ├── json_io.py                # Export functions for refrigeration JSON files
 ├── db_utils.py               # Load case and walk-in data from DB
 ├── compressor.py             # Compressor generation and curve logic
-├── condenser.py              # Condenser and fan curve generation
+├── condenser.py              # Condenser and heat-rejection curve generation
+├── definitions.py            # Export referenced schedules and case curves
 ├── rack_assignment.py        # Assigns cases/walk-ins to MT/LT racks
 ├── case_walkin_objects.py    # Create refrigeration case and walk-in objects
 ├── system_objects.py         # Build system structure and object lists
@@ -36,7 +37,17 @@ refrigeration/
   Generates compressor objects and performance curves based on template and suction type (MT/LT).
 
 - **`condenser.py`**  
-  Builds condenser and fan components with appropriate performance characteristics.
+  Sizes condensers and builds their heat-rejection curves. The curve uses temperature
+  difference in degrees Celsius as input and heat rejection in watts as output. The
+  system minimum condensing temperature is 25 °C for both MT and LT.
+
+- **`definitions.py`**
+  Includes the referenced schedule and case-curve definitions from the selected 2.2.0
+  database in the case/walk-in and full-system exports. Timed defrosts start on a
+  shared hourly sequence, and drip-down includes the defrost period and additional
+  drainage time. Off-cycle loads reference an always-off defrost schedule.
+  Rulesets reference a default day through `DefaultDayScheduleName`. Day schedule
+  `TimeValues` record the time at which each value ends.
 
 - **`db_utils.py`**  
   Provides utilities for loading refrigeration data from the database (cases, walk-ins, etc).

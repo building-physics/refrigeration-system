@@ -1,7 +1,6 @@
 # SPDX-FileCopyrightText: 2025-present Oak Ridge National Laboratory, managed by UT-Battelle
 #
 # SPDX-License-Identifier: BSD-3-Clause
-from .utils import get_min_condensing_temp
 from .compressor import get_compressor_specs
 
 def generate_condenser_objects(rack_info, operation_type, template, db_path):
@@ -20,10 +19,7 @@ def generate_condenser_objects(rack_info, operation_type, template, db_path):
     condensers = []
     curves = []
 
-    min_cond_temp = get_min_condensing_temp(template, operation_type)
-    _, _, reference_cop, _ = get_compressor_specs(
-    db_path, template, operation_type
-)
+    _, _, reference_cop, _ = get_compressor_specs(db_path, template, operation_type)
 
     for rack in rack_info:
         rack_num = rack['rack_number']
@@ -36,7 +32,7 @@ def generate_condenser_objects(rack_info, operation_type, template, db_path):
 
         fan_power = round(0.0441 * cond_capacity + 695,2)
         condenser_name = f"{operation_type}_Rack{rack_num}_Condenser"
-        curve_name = f"{condenser_name}_FanCurve"
+        curve_name = f"{condenser_name}_HeatRejectionCurve"
 
         condensers.append({
             "type": "OS:Refrigeration:Condenser:AirCooled",
@@ -44,8 +40,7 @@ def generate_condenser_objects(rack_info, operation_type, template, db_path):
             "RatedEffectiveTotalHeatRejectionRate": cond_capacity,
             "FanPower": fan_power,
             "RatedSubcoolingTemperatureDifference": 5 if operation_type == "MT" else 0,
-            "FanPowerCurve": curve_name,
-            "MinimumCondensingTemperature": min_cond_temp
+            "RatedEffectiveTotalHeatRejectionRateCurveName": curve_name,
         })
 
         curves.append({
@@ -53,10 +48,10 @@ def generate_condenser_objects(rack_info, operation_type, template, db_path):
             "name": curve_name,
             "Coefficient1Constant": 0,
             "Coefficient2x": cond_capacity / 5.6,
-            "MinimumValueofx": 0,
-            "MaximumValueofx": 1,
-            "InputUnitTypeforX": "Dimensionless",
-            "OutputUnitType": "Dimensionless"
+            "MinimumValueofx": -50.0,
+            "MaximumValueofx": 50.0,
+            "InputUnitTypeforX": "Temperature",
+            "OutputUnitType": "Power",
         })
 
     return condensers, curves
