@@ -25,7 +25,7 @@ def generate_case_objects_from_data(case_data, selected_case_units, case_zone_na
             "LatentCaseCreditCurveName": info.get("latent_case_credit_curve_name"),
             "FanPowerPerUnitLength": info.get("fan_power"),
             "LightingPowerPerUnitLength": info.get("lighting_power"),
-            "CaseLightingScheduleName": info.get("case_lighting_schedules"),
+            "CaseLightingScheduleName": info.get("case_lighting_schedule"),
             "FractionofLightingEnergytoCase": info.get("fraction_of_lighting_energy_to_case"),
             "AntiSweatHeaterPowerperUnitLength": info.get("anti_sweat_power"),
             "AntiSweatHeaterControlType": info.get("anti_sweat_heater_control_type"),
@@ -40,7 +40,7 @@ def generate_case_objects_from_data(case_data, selected_case_units, case_zone_na
             "CaseRestockingScheduleName": info.get("restocking_schedule"),
             "CaseCreditFractionScheduleName": info.get("case_credit_fraction_schedule"),
             "DefrostTime": info.get("defrost_time"),
-            "DripdownTime": info.get("drip_down_time"),
+            "DripdownTime": info.get("dripdown_time"),
             "DefrostNumber": info.get("number_of_defrost_per_day")
         }
         objects.append(obj)
@@ -85,7 +85,7 @@ def generate_walkin_objects_from_data(walkin_data, selected_walkin_units, walkin
             "StockingDoorScheduleName": info.get("stocking_door_schedule"),
             "StockingDoorOpeningProtection": info.get("stocking_door_opening_protection"),
             "DefrostTime": info.get("defrost_time"),
-            "DripdownTime": info.get("dripdown_time"),
+            "DripdownTime": info.get("drip_down_time"),
             "DefrostNumber": info.get("number_of_defrost_per_day"),
             "AssignedUnits": info.get("assigned_units", 1)
         }

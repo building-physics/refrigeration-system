@@ -23,8 +23,12 @@ def test_condenser_uses_db_reference_cop(db_path, template, operation_type):
     assert len(condensers) == 1
     assert len(curves) == 1
     assert condensers[0]["RatedEffectiveTotalHeatRejectionRate"] == expected
-    assert condensers[0]["FanPowerCurve"] == curves[0]["name"]
-    assert curves[0]["Coefficient2x"] == pytest.approx(expected / 5.6)
+    condenser, curve = condensers[0], curves[0]
+    assert condenser["RatedEffectiveTotalHeatRejectionRateCurveName"] == curve["name"]
+    assert curve["Coefficient1Constant"] == 0
+    assert curve["Coefficient2x"] * 5.6 == pytest.approx(expected)
+    assert (curve["MinimumValueofx"], curve["MaximumValueofx"]) == (-50.0, 50.0)
+    assert (curve["InputUnitTypeforX"], curve["OutputUnitType"]) == ("Temperature", "Power")
 
 
 def test_condenser_prepare_matches_rack_counts(db_path, template):

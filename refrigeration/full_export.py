@@ -2,6 +2,8 @@
 #
 # SPDX-License-Identifier: BSD-3-Clause
 import json
+
+from .definitions import DEFAULT_DATABASE_PATH, materialize_load_objects
 from .utils import get_building_name
 
 def export_full_refrigeration_system_to_json(
@@ -20,7 +22,9 @@ def export_full_refrigeration_system_to_json(
     system_and_casewalkin_objects,
     case_zone_name="MainSales",
     walkin_zone_name="ActiveStorage",
-    output_path="Full_Refrigeration_System.json"
+    output_path="Full_Refrigeration_System.json",
+    *,
+    db_path=DEFAULT_DATABASE_PATH,
 ):
     zones = [
         {"type": "OS:ThermalZone", "name": case_zone_name},
@@ -33,7 +37,7 @@ def export_full_refrigeration_system_to_json(
         mt_compressors + lt_compressors +
         mt_condensers + lt_condensers +
         mt_curves + lt_curves +
-        case_objects + walkin_objects +
+        materialize_load_objects(case_objects, walkin_objects, db_path) +
         system_and_casewalkin_objects
     )
 
